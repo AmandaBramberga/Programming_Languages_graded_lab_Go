@@ -23,6 +23,9 @@ const (
 
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
+//
+// AI (Claude): prompt "I have this graded lab in Go language, which i need to complete. Do not give me the whole code, but guide me through, so i learn and understand. I am working on vs code which is connected to github when i push ccommits. So the repository is made already. I wanna now start with ChunkCount, so give me the idea of how to do that." Link: https://claude.ai/share/6343ba98-f644-4437-bb47-5ec29117ba13
+// I used the idea of math.Sqrt + math.Ceil version that Claude suggested.
 func ChunkCount(n int) int {
 	// math.Sqrt needs a float64, so convert n first.
 	// math.Ceil rounds up; int(...) converts back, because we must return an int.
@@ -33,6 +36,9 @@ func ChunkCount(n int) int {
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
+//
+// AI (Claude): prompt "how to SplitChunks, give the idea" Link: https://claude.ai/share/6343ba98-f644-4437-bb47-5ec29117ba13
+// I used the idea; I checked it with n=7, k=3 by hand (3, 2, 2).
 func SplitChunks(nums []int, k int) [][]int {
 	chunks := make([][]int, k) // room for exactly k chunks
 	base := len(nums) / k      // every chunk gets at least this many numbers
@@ -54,6 +60,9 @@ func SplitChunks(nums []int, k int) [][]int {
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
+//
+// AI (Claude): prompt "how to do function MergeTwo?" Link: https://claude.ai/share/6343ba98-f644-4437-bb47-5ec29117ba13
+// I used the idea of the two-index merge.
 func MergeTwo(a, b []int) []int {
 	// A brand-new slice, so a and b are never changed.
 	// Length 0, but room for all the numbers, so append does not need to grow it.
@@ -78,6 +87,9 @@ func MergeTwo(a, b []int) []int {
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
+//
+// AI (Claude): prompt "how does MergeAll function look like, give the idea" Link: https://claude.ai/share/6343ba98-f644-4437-bb47-5ec29117ba13
+// I used the idea of merging in pairs.
 func MergeAll(chunks [][]int) []int {
 	// No chunks at all: return an empty slice.
 	if len(chunks) == 0 {
@@ -106,6 +118,9 @@ func MergeAll(chunks [][]int) []int {
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
+//
+// AI (Claude): prompt "how to do SortChunks function" Link: https://claude.ai/share/6343ba98-f644-4437-bb47-5ec29117ba13
+// WaitGroup pattern from section 6 of the lab.
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	// WaitGroup counts the goroutines that are not finished yet
 	// (pattern from section 6 of the lab).
@@ -127,6 +142,9 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
+//
+// AI (Claude): prompt "idea of ConcurrentSort" Link: https://claude.ai/share/6343ba98-f644-4437-bb47-5ec29117ba13
+// I used the idea of how this function puts everything together.
 func ConcurrentSort(nums []int) []int {
 	// Chunks are views into the same memory, and SortChunk sorts in place.
 	// So we copy nums first; sorting the chunks then changes only the copy.
@@ -142,6 +160,9 @@ func ConcurrentSort(nums []int) []int {
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
+//
+// AI (Claude): prompt "how to ParseNumbers" Link: https://claude.ai/share/6343ba98-f644-4437-bb47-5ec29117ba13
+// I used the idea of how to do ParseNumbers.
 func ParseNumbers(text string) ([]int, error) {
 	nums := []int{}                    // start with an empty result
 	lines := strings.Split(text, "\n") // cut the text into lines
