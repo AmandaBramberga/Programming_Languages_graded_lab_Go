@@ -3,7 +3,10 @@
 
 package main
 
-import "math"
+import (
+	"math"
+	"sync"
+)
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
@@ -101,7 +104,21 @@ func MergeAll(chunks [][]int) []int {
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+	// WaitGroup counts the goroutines that are not finished yet
+	// (pattern from section 6 of the lab).
+	var wg sync.WaitGroup
+	for _, chunk := range chunks {
+		wg.Add(1) // +1 BEFORE starting, so Wait cannot return too early
+		// Each chunk gets its own goroutine, so all chunks are sorted at the same time.
+		// The chunk is passed as a parameter, so it is clear which chunk each goroutine owns.
+		go func(c []int) {
+			defer wg.Done() // -1 when this goroutine is finished, even if something goes wrong
+			sortFn(c)       // sorts this chunk in place
+		}(chunk)
+	}
+	// Wait only once, after ALL goroutines are started.
+	// Waiting inside the loop would sort the chunks one after another.
+	wg.Wait()
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
