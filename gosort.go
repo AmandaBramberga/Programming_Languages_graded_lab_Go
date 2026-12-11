@@ -1,5 +1,5 @@
 // Amanda Laima Bramberga 251RDC071
-// Resources used: Tour of Go (go.dev/tour); AI: Claude (Anthropic), link to the chat:
+// Resources used: Tour of Go (go.dev/tour); AI: Claude (Anthropic), link to the chat: https://claude.ai/share/6343ba98-f644-4437-bb47-5ec29117ba13
 
 package main
 
@@ -28,8 +28,23 @@ func ChunkCount(n int) int {
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
-	// TODO
-	return nil
+	chunks := make([][]int, k) // room for exactly k chunks
+	base := len(nums) / k      // every chunk gets at least this many numbers
+	extra := len(nums) % k     // numbers left over after giving each chunk "base"
+	start := 0                 // where the next chunk begins in nums
+	for i := 0; i < k; i++ {
+		size := base
+		// The leftover numbers go one each to the first "extra" chunks,
+		// so the larger chunks come first.
+		if i < extra {
+			size++
+		}
+		// nums[start:start+size] does not copy; it is a view into nums.
+		// That is why ConcurrentSort must copy nums before splitting.
+		chunks[i] = nums[start : start+size]
+		start += size // move forward to where the next chunk begins
+	}
+	return chunks
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
